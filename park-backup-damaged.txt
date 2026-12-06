@@ -1,0 +1,8 @@
+# A deliberately damaged backup, used to show the error handling.
+PARK,Damaged Park
+ATTRACTION,9001,Test Coaster,Ride,2,1
+ATTRACTION,9002,Broken Ride,Ride,two,1
+LINE,9001,7001
+OPERATOR,9999,5001,Ana Ruiz,34,Ride Operator
+PLANT,9001,oak
+ATTRACTION,9003,Test Show,Show,3,0,2

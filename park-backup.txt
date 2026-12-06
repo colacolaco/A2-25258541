@@ -1,0 +1,15 @@
+# Theme park backup, one record per line, comma separated.
+PARK,Sunny Harbour Park
+ATTRACTION,1001,Thunder Coaster,Ride,2,1
+CLOSED,1001
+OPERATOR,1001,5001,Ana Ruiz,34,Ride Operator
+LINE,1001,7413,Elena Rossi,66,Senior Pass,160
+HISTORY,1001,7411,Mia Chen,12,Child Pass,140
+HISTORY,1001,7412,Noah Kim,31,Day Pass,120
+ATTRACTION,1002,Ferris Wheel,Ride,4,1
+OPERATOR,1002,5010,Ben Carter,41,Show Manager
+HISTORY,1002,7412,Noah Kim,31,Day Pass,120
+ATTRACTION,2001,Dolphin Show,Show,3,1,4
+OPERATOR,2001,5001,Ana Ruiz,34,Ride Operator
+HISTORY,2001,7411,Mia Chen,12,Child Pass,140
+HISTORY,2001,7414,Leo Tan,17,Teen Pass,170

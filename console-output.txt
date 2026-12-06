@@ -1,0 +1,344 @@
+﻿==========================================================
+  PROG2004 Assessment 2 - Theme Park
+  Student 25258541
+==========================================================
+
+----------------------------------------------------------
+PART 1 - People: staff and visitors
+----------------------------------------------------------
+The shared details come from Person, the extra ones from each subclass:
+    Staff Ana Ruiz (ID 5001, age 34), role: Ride Operator
+    Staff Ben Carter (ID 5002, age 41), role: Safety Inspector
+    Visitor Mia Chen (ID 7001, age 8), ticket: Child Pass, height: 118 cm
+Visitors in the order they arrived:
+    Visitor Mia Chen (ID 7001, age 8), ticket: Child Pass, height: 118 cm
+    Visitor Liam Patel (ID 7002, age 15), ticket: Teen Pass, height: 165 cm
+    Visitor Noah Kim (ID 7003, age 31), ticket: Day Pass, height: 120 cm
+    Visitor Elena Rossi (ID 7004, age 66), ticket: Senior Pass, height: 160 cm
+    Visitor Amelia Ward (ID 7005, age 31), ticket: Day Pass, height: 172 cm
+Visitors sorted by age, then by ID, using Visitor.compareTo:
+    Visitor Mia Chen (ID 7001, age 8), ticket: Child Pass, height: 118 cm
+    Visitor Liam Patel (ID 7002, age 15), ticket: Teen Pass, height: 165 cm
+    Visitor Noah Kim (ID 7003, age 31), ticket: Day Pass, height: 120 cm
+    Visitor Amelia Ward (ID 7005, age 31), ticket: Day Pass, height: 172 cm
+    Visitor Elena Rossi (ID 7004, age 66), ticket: Senior Pass, height: 160 cm
+A person cannot be changed after creation: every field is final and there is no setter.
+A visitor with letters in the ID was rejected: a person ID must contain numbers only, but was "70O1"
+A member of staff with an impossible age was rejected: an age must be between 0 and 130, but was 200
+
+----------------------------------------------------------
+PART 2 - Attractions: an abstract base class and an interface
+----------------------------------------------------------
+A ride, a show and a facility:
+[Ride] Thunder Coaster (ID 1001)
+    Seats per cycle: 2, cycles run: 0, operator: none
+    Waiting: 0, served: 0
+    Status: open, last inspection: not inspected yet
+[Show] Dolphin Show (ID 2001)
+    Seats per cycle: 3, cycles run: 0, operator: none
+    Waiting: 0, served: 0
+    Performers: 4
+[Facility] Main Gate Toilets (ID 3001), open, last inspection: not inspected yet
+The wait line, the history and the operator all come from the abstract class:
+Ana Ruiz (ID 5001) is now the operator of Thunder Coaster.
+Ivy Park joins the line for Thunder Coaster (1 waiting).
+Owen Hall joins the line for Thunder Coaster (2 waiting).
+Ride Thunder Coaster starts cycle 1 (2 visitor(s) come forward).
+    Ivy Park (ID 7101) is served by Thunder Coaster.
+    Owen Hall (ID 7102) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 1 serving 2 visitor(s).
+Ana Ruiz (ID 5001) is now the operator of Dolphin Show.
+Zoe Adams joins the line for Dolphin Show (1 waiting).
+Show Dolphin Show starts cycle 1 (1 visitor(s) come forward).
+    Zoe Adams (ID 7103) is served by Dolphin Show.
+Show Dolphin Show finished cycle 1 serving 1 visitor(s).
+A ride and a toilet have no common ancestor, so an interface is what links them:
+Ben Carter (ID 5002) starts inspecting Thunder Coaster (ID 1001).
+Thunder Coaster is CLOSED for a safety inspection.
+    While the inspection is underway, Thunder Coaster is closed (isOpen = false).
+Thunder Coaster inspection recorded: brakes and restraints passed. The ride is open again.
+    Thunder Coaster is open again (isOpen = true); last inspection: brakes and restraints passed.
+Ben Carter finished inspecting Thunder Coaster.
+Ben Carter (ID 5002) starts inspecting Main Gate Toilets (ID 3001).
+Main Gate Toilets is CLOSED while it is inspected.
+    While the inspection is underway, Main Gate Toilets is closed (isOpen = false).
+Main Gate Toilets inspection recorded: cleaning and plumbing passed. It is open again.
+    Main Gate Toilets is open again (isOpen = true); last inspection: cleaning and plumbing passed.
+Ben Carter finished inspecting Main Gate Toilets.
+One performInspection call served a ride and a toilet: that is polymorphism through an interface.
+
+----------------------------------------------------------
+PART 3 - The waiting line: a Queue, first in first out
+----------------------------------------------------------
+Grace Lin joins the line for Ferris Wheel (1 waiting).
+Hugo Meyer joins the line for Ferris Wheel (2 waiting).
+Iris Novak joins the line for Ferris Wheel (3 waiting).
+Jack Stone joins the line for Ferris Wheel (4 waiting).
+Waiting line for Ride Ferris Wheel (4 waiting):
+    1. Visitor Grace Lin (ID 7201, age 22), ticket: Day Pass, height: 120 cm
+    2. Visitor Hugo Meyer (ID 7202, age 35), ticket: Day Pass, height: 120 cm
+    3. Visitor Iris Novak (ID 7203, age 28), ticket: Day Pass, height: 120 cm
+    4. Visitor Jack Stone (ID 7204, age 19), ticket: Day Pass, height: 120 cm
+The visitor at the front is served first:
+Grace Lin is the next visitor to be served by Ferris Wheel.
+Hugo Meyer is the next visitor to be served by Ferris Wheel.
+Waiting line for Ride Ferris Wheel (2 waiting):
+    1. Visitor Iris Novak (ID 7203, age 28), ticket: Day Pass, height: 120 cm
+    2. Visitor Jack Stone (ID 7204, age 19), ticket: Day Pass, height: 120 cm
+A visitor joins the back of the line; the line has no maximum size:
+Kara Ito joins the line for Ferris Wheel (3 waiting).
+Waiting line for Ride Ferris Wheel (3 waiting):
+    1. Visitor Iris Novak (ID 7203, age 28), ticket: Day Pass, height: 120 cm
+    2. Visitor Jack Stone (ID 7204, age 19), ticket: Day Pass, height: 120 cm
+    3. Visitor Kara Ito (ID 7205, age 41), ticket: Day Pass, height: 120 cm
+Everyone can be served until the line is empty:
+Iris Novak is the next visitor to be served by Ferris Wheel.
+Jack Stone is the next visitor to be served by Ferris Wheel.
+Kara Ito is the next visitor to be served by Ferris Wheel.
+Waiting line for Ride Ferris Wheel (0 waiting):
+    (no one is waiting)
+
+----------------------------------------------------------
+PART 4 - History: a List, and two different orders
+----------------------------------------------------------
+Zoe Adams is recorded in the visit history of Stunt Show (1 seat(s) served).
+Adam Brown is recorded in the visit history of Stunt Show (2 seat(s) served).
+Mia Chen is recorded in the visit history of Stunt Show (3 seat(s) served).
+Zoe Adams is recorded in the visit history of Stunt Show (4 seat(s) served).
+Visit history for Show Stunt Show (4 seat(s) served):
+    Visitor Zoe Adams (ID 7010, age 9), ticket: Child Pass, height: 125 cm
+    Visitor Adam Brown (ID 7011, age 40), ticket: Day Pass, height: 120 cm
+    Visitor Mia Chen (ID 7012, age 25), ticket: Day Pass, height: 168 cm
+    Visitor Zoe Adams (ID 7010, age 9), ticket: Child Pass, height: 125 cm
+Zoe was served twice, so she is in the history twice: the history lists seats, not people.
+Seats served so far: 4
+historyContains(a different object with Zoe's ID): true
+historyContains(a visitor who never came): false
+Visit history for Stunt Show ordered by age:
+    Visitor Zoe Adams (ID 7010, age 9), ticket: Child Pass, height: 125 cm
+    Visitor Zoe Adams (ID 7010, age 9), ticket: Child Pass, height: 125 cm
+    Visitor Mia Chen (ID 7012, age 25), ticket: Day Pass, height: 168 cm
+    Visitor Adam Brown (ID 7011, age 40), ticket: Day Pass, height: 120 cm
+Visit history for Stunt Show ordered by name, then height:
+    Visitor Adam Brown (ID 7011, age 40), ticket: Day Pass, height: 120 cm
+    Visitor Mia Chen (ID 7012, age 25), ticket: Day Pass, height: 168 cm
+    Visitor Zoe Adams (ID 7010, age 9), ticket: Child Pass, height: 125 cm
+    Visitor Zoe Adams (ID 7010, age 9), ticket: Child Pass, height: 125 cm
+The age order comes from Visitor.compareTo; the name order comes from VisitorNameComparator.
+
+----------------------------------------------------------
+PART 5 - Running a cycle: one template method, two rules
+----------------------------------------------------------
+A ride with no operator cannot run, so the shared part of the method refuses first:
+Ride Thunder Coaster cannot run: no operator is assigned.
+Ana Ruiz (ID 5001) is now the operator of Thunder Coaster.
+With an operator but an empty line the ride still refuses:
+Ride Thunder Coaster cannot run: no one is waiting.
+Leo Tan joins the line for Thunder Coaster (1 waiting).
+Maya Roy joins the line for Thunder Coaster (2 waiting).
+Nina Bell joins the line for Thunder Coaster (3 waiting).
+Ride Thunder Coaster starts cycle 1 (2 visitor(s) come forward).
+    Leo Tan (ID 7301) is served by Thunder Coaster.
+    Maya Roy (ID 7302) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 1 serving 2 visitor(s).
+Ride Thunder Coaster starts cycle 2 (1 visitor(s) come forward).
+    Nina Bell (ID 7303) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 2 serving 1 visitor(s).
+Ride Thunder Coaster cannot run: no one is waiting.
+The ride served 3 visitor(s) in 2 cycle(s), two seats per cycle.
+A closed ride cannot run either; the inspection reopens it:
+Thunder Coaster is CLOSED for a safety inspection.
+Ride Thunder Coaster cannot run: it is closed for inspection.
+Thunder Coaster inspection recorded: brakes and restraints passed. The ride is open again.
+Ride Thunder Coaster cannot run: no one is waiting.
+A show runs even to an empty house, and an empty performance is still a cycle:
+Ana Ruiz (ID 5001) is now the operator of Dolphin Show.
+Show Dolphin Show starts cycle 1 (0 visitor(s) come forward).
+Show Dolphin Show finished cycle 1 serving 0 visitor(s).
+Omar Diaz joins the line for Dolphin Show (1 waiting).
+Pia Lund joins the line for Dolphin Show (2 waiting).
+Quinn Fox joins the line for Dolphin Show (3 waiting).
+Rosa Mao joins the line for Dolphin Show (4 waiting).
+Show Dolphin Show starts cycle 2 (3 visitor(s) come forward).
+    Omar Diaz (ID 7304) is served by Dolphin Show.
+    Pia Lund (ID 7305) is served by Dolphin Show.
+    Quinn Fox (ID 7306) is served by Dolphin Show.
+Show Dolphin Show finished cycle 2 serving 3 visitor(s).
+The show ran 2 cycle(s) and admitted 3 visitor(s).
+Both kinds share the line, the history and the counters; only isReadyToRun() differs.
+
+----------------------------------------------------------
+PART 6 - The park: a Map of attractions and a Set of visitors
+----------------------------------------------------------
+Ana Ruiz (ID 5001) is now the operator of Thunder Coaster.
+Ana Ruiz (ID 5001) is now the operator of Ferris Wheel.
+Ben Carter (ID 5010) is now the operator of Dolphin Show.
+Ride Thunder Coaster (ID 1001) is now part of Sunny Harbour Park.
+Ride Ferris Wheel (ID 1002) is now part of Sunny Harbour Park.
+Show Dolphin Show (ID 2001) is now part of Sunny Harbour Park.
+Attraction ID 1001 is already used in Sunny Harbour Park, so it was not registered again.
+One lookup finds an attraction by ID: Ferris Wheel.
+There is no attraction with ID 9999 in Sunny Harbour Park.
+The park reports the seats of every attraction:
+Seats per cycle in Sunny Harbour Park:
+    Ride Thunder Coaster (ID 1001): 2 seat(s) per cycle
+    Ride Ferris Wheel (ID 1002): 4 seat(s) per cycle
+    Show Dolphin Show (ID 2001): 3 seat(s) per cycle
+Mia Chen joins the line for Thunder Coaster (1 waiting).
+Noah Kim joins the line for Thunder Coaster (2 waiting).
+Ride Thunder Coaster starts cycle 1 (2 visitor(s) come forward).
+    Mia Chen (ID 7401) is served by Thunder Coaster.
+    Noah Kim (ID 7402) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 1 serving 2 visitor(s).
+Mia Chen joins the line for Dolphin Show (1 waiting).
+Elena Rossi joins the line for Dolphin Show (2 waiting).
+Show Dolphin Show starts cycle 1 (2 visitor(s) come forward).
+    Mia Chen (ID 7401) is served by Dolphin Show.
+    Elena Rossi (ID 7403) is served by Dolphin Show.
+Show Dolphin Show finished cycle 1 serving 2 visitor(s).
+Elena Rossi joins the line for Ferris Wheel (1 waiting).
+Ride Ferris Wheel starts cycle 1 (1 visitor(s) come forward).
+    Elena Rossi (ID 7403) is served by Ferris Wheel.
+Ride Ferris Wheel finished cycle 1 serving 1 visitor(s).
+Distinct visitors in the whole park: [Visitor Noah Kim (ID 7402, age 31), ticket: Day Pass, height: 120 cm, Visitor Mia Chen (ID 7401, age 12), ticket: Child Pass, height: 140 cm, Visitor Elena Rossi (ID 7403, age 66), ticket: Senior Pass, height: 160 cm]
+Distinct visitor count: 3, although 5 seats were served, because Mia visited two attractions.
+
+----------------------------------------------------------
+PART 7 - Backup and restore through a text file
+----------------------------------------------------------
+Ana Ruiz (ID 5001) is now the operator of Thunder Coaster.
+Ben Carter (ID 5010) is now the operator of Ferris Wheel.
+Ana Ruiz (ID 5001) is now the operator of Dolphin Show.
+Ride Thunder Coaster (ID 1001) is now part of Sunny Harbour Park.
+Ride Ferris Wheel (ID 1002) is now part of Sunny Harbour Park.
+Show Dolphin Show (ID 2001) is now part of Sunny Harbour Park.
+Mia Chen joins the line for Thunder Coaster (1 waiting).
+Noah Kim joins the line for Thunder Coaster (2 waiting).
+Elena Rossi joins the line for Thunder Coaster (3 waiting).
+Ride Thunder Coaster starts cycle 1 (2 visitor(s) come forward).
+    Mia Chen (ID 7411) is served by Thunder Coaster.
+    Noah Kim (ID 7412) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 1 serving 2 visitor(s).
+Noah Kim joins the line for Ferris Wheel (1 waiting).
+Ride Ferris Wheel starts cycle 1 (1 visitor(s) come forward).
+    Noah Kim (ID 7412) is served by Ferris Wheel.
+Ride Ferris Wheel finished cycle 1 serving 1 visitor(s).
+Mia Chen joins the line for Dolphin Show (1 waiting).
+Leo Tan joins the line for Dolphin Show (2 waiting).
+Show Dolphin Show starts cycle 1 (2 visitor(s) come forward).
+    Mia Chen (ID 7411) is served by Dolphin Show.
+    Leo Tan (ID 7414) is served by Dolphin Show.
+Show Dolphin Show finished cycle 1 serving 2 visitor(s).
+The coaster is closed for an inspection when the backup is taken, so the file records that too:
+Thunder Coaster is CLOSED for a safety inspection.
+Backup written to park-backup.txt (3 attraction(s), 13 record(s)).
+Save succeeded: true
+Restoring park-backup.txt:
+Ride Thunder Coaster (ID 1001) is now part of Sunny Harbour Park.
+Ride Ferris Wheel (ID 1002) is now part of Sunny Harbour Park.
+Show Dolphin Show (ID 2001) is now part of Sunny Harbour Park.
+Restore finished from park-backup.txt: 3 attraction(s), 14 record(s) applied.
+The restored attractions are:
+[Ride] Thunder Coaster (ID 1001)
+    Seats per cycle: 2, cycles run: 1, operator: Ana Ruiz (ID 5001)
+    Waiting: 1, served: 2
+    Status: CLOSED for inspection, last inspection: not inspected yet
+[Ride] Ferris Wheel (ID 1002)
+    Seats per cycle: 4, cycles run: 1, operator: Ben Carter (ID 5010)
+    Waiting: 0, served: 1
+    Status: open, last inspection: not inspected yet
+[Show] Dolphin Show (ID 2001)
+    Seats per cycle: 3, cycles run: 1, operator: Ana Ruiz (ID 5001)
+    Waiting: 0, served: 2
+    Performers: 4
+The coaster is still closed after the restore, so a restored ride is not silently reopened.
+The restored park matches the saved park: true
+A file that does not exist is reported and does not end the program:
+Restore failed: no-such-backup.txt does not exist. An empty park was returned.
+    attractions loaded from the missing file: 0
+A damaged file is reported line by line, and the good lines are still restored:
+Restoring park-backup-damaged.txt:
+Ride Test Coaster (ID 9001) is now part of Damaged Park.
+WARNING: line 4 of park-backup-damaged.txt could not be restored and was skipped: "two" is not a whole number
+WARNING: line 5 of park-backup-damaged.txt could not be restored and was skipped: this record needs 7 fields, but had 3
+There is no attraction with ID 9999 in Damaged Park.
+WARNING: line 6 of park-backup-damaged.txt could not be restored and was skipped: attraction 9999 is not in the park
+WARNING: line 7 of park-backup-damaged.txt could not be restored and was skipped: unknown record type "PLANT"
+Show Test Show (ID 9003) is now part of Damaged Park.
+Restore finished from park-backup-damaged.txt: 2 attraction(s), 3 record(s) applied.
+    attractions restored from the damaged file: [Test Coaster, Test Show]
+
+----------------------------------------------------------
+PART 8 - Concurrency: several attractions at the same time
+----------------------------------------------------------
+Ana Ruiz (ID 5001) is now the operator of Thunder Coaster.
+Ben Carter (ID 5010) is now the operator of Ferris Wheel.
+Ana Ruiz (ID 5001) is now the operator of Dolphin Show.
+Ride Thunder Coaster (ID 1001) is now part of Concurrency Park.
+Ride Ferris Wheel (ID 1002) is now part of Concurrency Park.
+Show Dolphin Show (ID 2001) is now part of Concurrency Park.
+Ava Green joins the line for Thunder Coaster (1 waiting).
+Ava Green joins the line for Ferris Wheel (1 waiting).
+Bo Kim joins the line for Thunder Coaster (2 waiting).
+Bo Kim joins the line for Ferris Wheel (2 waiting).
+Cara Diaz joins the line for Thunder Coaster (3 waiting).
+Cara Diaz joins the line for Ferris Wheel (3 waiting).
+Dan Ito joins the line for Thunder Coaster (4 waiting).
+Dan Ito joins the line for Ferris Wheel (4 waiting).
+Ela Novak joins the line for Thunder Coaster (5 waiting).
+Ela Novak joins the line for Ferris Wheel (5 waiting).
+Finn Hall joins the line for Thunder Coaster (6 waiting).
+Finn Hall joins the line for Ferris Wheel (6 waiting).
+Ava Green joins the line for Dolphin Show (1 waiting).
+Bo Kim joins the line for Dolphin Show (2 waiting).
+Cara Diaz joins the line for Dolphin Show (3 waiting).
+Dan Ito joins the line for Dolphin Show (4 waiting).
+Ela Novak joins the line for Dolphin Show (5 waiting).
+Thread pool-1-thread-2 starts running Ferris Wheel for 2 cycle(s).
+Ride Ferris Wheel starts cycle 1 (3 visitor(s) come forward).
+Thread pool-1-thread-1 starts running Thunder Coaster for 3 cycle(s).
+Ride Thunder Coaster starts cycle 1 (2 visitor(s) come forward).
+    Ava Green (ID 7501) is served by Thunder Coaster.
+    Ava Green (ID 7501) is served by Ferris Wheel.
+    Bo Kim (ID 7502) is served by Thunder Coaster.
+    Bo Kim (ID 7502) is served by Ferris Wheel.
+    Cara Diaz (ID 7503) is served by Ferris Wheel.
+Ride Thunder Coaster finished cycle 1 serving 2 visitor(s).
+Ride Ferris Wheel finished cycle 1 serving 3 visitor(s).
+Ride Thunder Coaster starts cycle 2 (2 visitor(s) come forward).
+    Cara Diaz (ID 7503) is served by Thunder Coaster.
+Ride Ferris Wheel starts cycle 2 (3 visitor(s) come forward).
+    Dan Ito (ID 7504) is served by Ferris Wheel.
+    Ela Novak (ID 7505) is served by Ferris Wheel.
+    Finn Hall (ID 7506) is served by Ferris Wheel.
+Ride Ferris Wheel finished cycle 2 serving 3 visitor(s).
+    Dan Ito (ID 7504) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 2 serving 2 visitor(s).
+Ride Thunder Coaster starts cycle 3 (2 visitor(s) come forward).
+    Ela Novak (ID 7505) is served by Thunder Coaster.
+    Finn Hall (ID 7506) is served by Thunder Coaster.
+Ride Thunder Coaster finished cycle 3 serving 2 visitor(s).
+Thread pool-1-thread-2 finished running Ferris Wheel.
+Thread pool-1-thread-2 starts running Dolphin Show for 3 cycle(s).
+Show Dolphin Show starts cycle 1 (4 visitor(s) come forward).
+    Ava Green (ID 7501) is served by Dolphin Show.
+    Bo Kim (ID 7502) is served by Dolphin Show.
+    Cara Diaz (ID 7503) is served by Dolphin Show.
+    Dan Ito (ID 7504) is served by Dolphin Show.
+Show Dolphin Show finished cycle 1 serving 4 visitor(s).
+Thread pool-1-thread-1 finished running Thunder Coaster.
+Show Dolphin Show starts cycle 2 (1 visitor(s) come forward).
+    Ela Novak (ID 7505) is served by Dolphin Show.
+Show Dolphin Show finished cycle 2 serving 1 visitor(s).
+Show Dolphin Show starts cycle 3 (0 visitor(s) come forward).
+Show Dolphin Show finished cycle 3 serving 0 visitor(s).
+Thread pool-1-thread-2 finished running Dolphin Show.
+Every task finished within 30 seconds: true
+    Ride Thunder Coaster: 6 visitor(s) in 3 cycle(s)
+    Ride Ferris Wheel: 6 visitor(s) in 2 cycle(s)
+    Show Dolphin Show: 5 visitor(s) in 3 cycle(s)
+Seats counted from the attractions: 17
+Shared park total from VisitorTally: 17
+The two totals agree, so no thread lost an update: true
+
+End of the demonstration.
