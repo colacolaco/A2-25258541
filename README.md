@@ -68,7 +68,8 @@ A2-25258541/
     ParkStorage.java      save and load the park as comma separated text
     VisitorTally.java     the park total, updated by several threads
     AttractionLoop.java   Runnable: runs the cycles of one attraction
-  docs/design-notes-zh.md the Chinese design notes (why the code is written this way)
+  docs/design-notes-zh.md   the Chinese design notes (why the code is written this way)
+  docs/design-notes-zh.docx the same notes as a Word document
   README.md               this file
   run-A2.bat              compile and run
   console-output.txt      the output of one run
@@ -78,7 +79,8 @@ A2-25258541/
 ```
 
 The zip is `A2-25258541.zip`: one top-level folder holding `src/` (fourteen
-`.java` files), this `README.md`, `docs/design-notes-zh.md` and `run-A2.bat`.
+`.java` files), this `README.md`, `docs/design-notes-zh.md`,
+`docs/design-notes-zh.docx` and `run-A2.bat`.
 
 ## Design and the reasoning behind it
 
